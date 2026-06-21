@@ -1,0 +1,32 @@
+Aufgabe 4:
+
+Visitor-Pattern
+
+Vorteile:
+Passt sehr gut zu ANTLR, weil ANTLR bereits einen FilterBaseVisitor generiert.
+Die Traversierung des Parse-Trees ist klar an die Grammatikregeln gekoppelt.
+Gut erweiterbar, wenn später neue Operationen auf dem Parse-Tree dazukommen.
+Man kann gezielt einzelne visit...-Methoden überschreiben.
+
+Nachteile:
+Oft etwas umständlicher, weil man internen Zustand braucht.
+Der Kontrollfluss ist indirekter: Man ruft visit(...) auf und das Ergebnis entsteht nebenbei.
+Für kleine Grammatiken wirkt es schnell zu viel.
+Fehler durch falsches Push uf den Stacks sind relativ leicht möglich.
+
+Pattern Matching / manuelle Traversierung
+
+Vorteile:
+Direkter und oft leichter lesbar: Methode bekommt Kontext, gibt direkt Expr zurück.
+Weniger versteckter Zustand, weil viel über Rückgabewerte läuft.
+Gut geeignet, wenn man gezielt AST-Knoten aus konkreten Kontexten bauen will.
+Mit switch, Records und Pattern Matching wirkt der Code modern und kompakt.
+
+Nachteile:
+Man muss die Traversierung selbst korrekt implementieren.
+Bei Änderungen an der Grammatik muss man eventuell mehrere Stellen manuell anpassen.
+Weniger stark an das von ANTLR vorgesehene Visitor-Modell angebunden.
+Bei größeren Grammatiken kann die manuelle Struktur schnell unübersichtlich werden.
+
+Fazit
+Für diese Aufgabe finde ich die Pattern-Matching-Variante verständlicher, weil sie direkt von Parse-Tree-Knoten zu AST-Knoten übersetzt. Das Visitor-Pattern ist dafür näher an ANTLR und eignet sich besser, wenn man viele verschiedene Operationen auf derselben Baumstruktur ergänzen möchte.
